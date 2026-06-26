@@ -396,13 +396,55 @@
 <!-- FOOTER -->
 <footer class="bg-gray-900 text-gray-400 py-12">
   <div class="max-w-7xl mx-auto px-6">
-    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2">
-        <div class="w-7 h-7 rounded-lg gradient-hero flex items-center justify-center text-white font-bold text-xs">H</div>
-        <span class="font-display font-bold text-white">Clarify</span>
+    <!-- Section Principale du Footer -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start border-b border-gray-800 pb-8 mb-6">
+      
+      <!-- Logo et Description Courte -->
+      <div class="flex flex-col items-center lg:items-start gap-2">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg gradient-hero flex items-center justify-center text-white font-bold text-xs">C</div>
+          <span class="font-display font-bold text-white text-lg">Clarify</span>
+        </div>
+        <p class="text-xs text-gray-500 mt-1 text-center lg:text-left">Solutions IT automatisées pour le secteur comptable marocain · Conforme PCM / CGNC</p>
+        <p class="text-[11px] text-gray-600">© 2026 Clarify. Tous droits réservés.</p>
       </div>
-      <p class="text-sm">© 2026 Clarify · Conforme PCM/CGNC · DGI e-Facture 2026</p>
-      <a :href="'mailto:' + config.site.contact_email" class="text-sm hover:text-white transition-colors" x-text="config.site.contact_email"></a>
+      
+      <!-- Profil Oussama -->
+      <div class="flex flex-col items-center lg:items-start gap-1 text-sm bg-gray-800/40 p-4 rounded-xl border border-gray-800/60">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+          <p class="font-semibold text-white">Oussama Karmaoui</p>
+        </div>
+        <p class="text-xs text-blue-400 font-medium mb-1">Creator · Product Owner & Senior Data Scientist</p>
+        <a href="mailto:oussamakarmaoui7@gmail.com" class="text-xs hover:text-white transition-colors flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 002-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          oussamakarmaoui7@gmail.com
+        </a>
+        <a href="tel:+212648195121" class="text-xs hover:text-white transition-colors flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          +212 648-195121
+        </a>
+      </div>
+
+      <!-- Profil Youssef -->
+      <div class="flex flex-col items-center lg:items-start gap-1 text-sm bg-gray-800/40 p-4 rounded-xl border border-gray-800/60">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <p class="font-semibold text-white">Youssef Bachra</p>
+        </div>
+        <p class="text-xs text-emerald-400 font-medium mb-1">Co-Founder & Domain Functional Expert</p>
+        <p class="text-[11px] text-gray-500 italic mb-1">Expert-comptable & Garant de la conformité légale</p>
+        <a href="tel:+212600800747" class="text-xs hover:text-white transition-colors flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          +212 600-800747
+        </a>
+      </div>
+
+    </div>
+    
+    <!-- Tagline de conformité basse -->
+    <div class="text-center text-xs text-gray-600">
+      Plateforme SaaS d'automatisation comptable (OCR & Lettrage IA) alignée sur les exigences de la DGI Maroc.
     </div>
   </div>
 </footer>
