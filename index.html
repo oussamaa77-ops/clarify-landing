@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Clarify — La comptabilité marocaine automatisée</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.13.5/cdn.min.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --primary: #1B4FBB;
+    --primary-dark: #0f3490;
+    --accent: #10B981;
+    --accent-light: #D1FAE5;
+    --gold: #F59E0B;
+    --surface: #F8FAFF;
+    --text: #0F172A;
+    --muted: #64748B;
+  }
+  body { font-family: 'Inter', sans-serif; color: var(--text); background: #fff; }
+  .font-display { font-family: 'Space Grotesk', sans-serif; }
+  .gradient-hero { background: linear-gradient(135deg, #0f1f5c 0%, #1B4FBB 50%, #0ea5e9 100%); }
+  .gradient-text { background: linear-gradient(135deg, #10B981, #0ea5e9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .card-hover { transition: all 0.3s cubic-bezier(0.4,0,0.2,1); }
+  .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(27,79,187,0.12); }
+  .badge-recommended { background: linear-gradient(135deg, var(--accent), #059669); }
+  .terminal { background: #0d1117; border-radius: 12px; font-family: 'Courier New', monospace; }
+  .typing::after { content: '|'; animation: blink 1s infinite; }
+  @keyframes blink { 0%,100%{opacity:1}50%{opacity:0} }
+  .demo-btn { background: linear-gradient(135deg, var(--primary), #0ea5e9); transition: all 0.2s; }
+  .demo-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 25px rgba(27,79,187,0.3); }
+  .tag { display: inline-flex; align-items: center; gap: 4px; background: #EFF6FF; color: var(--primary); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 500; }
+  .nav-blur { backdrop-filter: blur(12px); background: rgba(255,255,255,0.92); }
+  .section-label { letter-spacing: 0.12em; text-transform: uppercase; font-size: 12px; font-weight: 600; color: var(--accent); }
+  [x-cloak] { display: none !important; }
+  .spinner { width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .progress-bar { height: 3px; background: linear-gradient(90deg, var(--accent), #0ea5e9); animation: progress 2s ease-in-out; }
+  @keyframes progress { from { width: 0% } to { width: 100% } }
+  .table-row-hover:hover { background: #F0F7FF; }
+  .credit-cell { color: #059669; font-weight: 600; }
+  .debit-cell { color: #DC2626; font-weight: 600; }
+</style>
+</head>
+<body x-data="app()" x-init="init()">
+
+<!-- NAV -->
+<nav class="fixed top-0 w-full z-50 nav-blur border-b border-gray-100">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <!-- Le H est remplacé par un C -->
+      <div class="w-8 h-8 rounded-lg gradient-hero flex items-center justify-center text-white font-bold text-sm">C</div>
+      <!-- Le "Pro" en bleu a été supprimé -->
+      <span class="font-display font-bold text-lg text-gray-900">Clarify</span>
+    </div>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+      <a href="#fonctionnalites" class="hover:text-blue-600 transition-colors">Fonctionnalités</a>
+      <a href="#tarifs" class="hover:text-blue-600 transition-colors">Tarifs</a>
+      <a href="#demo" class="hover:text-blue-600 transition-colors">Démo</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <button @click="openContact=true" class="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors hidden md:block">Contacter</button>
+      <button @click="openDemoForm=true" class="demo-btn text-white text-sm font-semibold px-5 py-2 rounded-lg">Demander une démo</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="gradient-hero min-h-screen flex items-center pt-16">
+  <div class="max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-16 items-center">
+    <div class="text-white">
+      <div class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 text-sm mb-8">
+        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+        <span>Conforme DGI e-Facture 2026 · PCM/CGNC Maroc</span>
+      </div>
+      <h1 class="font-display text-5xl lg:text-6xl font-bold leading-tight mb-6">
+        La comptabilité<br/>marocaine,<br/><span style="background: linear-gradient(135deg, #10B981, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">enfin automatisée.</span>
+      </h1>
+      <p class="text-blue-100 text-xl leading-relaxed mb-10 max-w-lg">
+        Scannez vos relevés bancaires et factures. Clarify catégorise, rapproche et génère vos écritures PCM en quelques secondes — sans erreur, sans ressaisie.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <button @click="openDemoForm=true" class="bg-white text-blue-700 font-semibold px-8 py-4 rounded-xl hover:bg-blue-50 transition-all hover:shadow-lg text-base">
+          Demander une démo gratuite
+        </button>
+        <button @click="scrollToDemo()" class="border border-white/30 text-white font-medium px-8 py-4 rounded-xl hover:bg-white/10 transition-all text-base">
+          Voir la démo interactive →
+        </button>
+      </div>
+      <div class="flex items-center gap-6 mt-10 text-blue-200 text-sm">
+        <span>✓ Attijariwafa · BP · CIH · BMCE</span>
+        <span>✓ Sans engagement</span>
+      </div>
+    </div>
+
+    <!-- Terminal démo -->
+    <div class="terminal p-6 text-sm hidden lg:block">
+      <div class="flex items-center gap-2 mb-4">
+        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+        <span class="text-gray-500 text-xs ml-2">OCR → PCM — Relevé Banque Populaire</span>
+      </div>
+      <div class="space-y-2 text-xs">
+        <p class="text-green-400">✓ 19 transactions extraites (2 pages)</p>
+        <p class="text-blue-300">→ IAM FACTURE M0 ........... <span class="text-yellow-300">6132 · Télécom 20%</span></p>
+        <p class="text-blue-300">→ PRELEVEMENT CNSS ......... <span class="text-yellow-300">4441 · Hors TVA</span></p>
+        <p class="text-blue-300">→ RETRAIT GAB .............. <span class="text-yellow-300">5143 · Caisse</span></p>
+        <p class="text-blue-300">→ VIR AG EMIS FOURNISSEUR .. <span class="text-yellow-300">4411 · TTC</span></p>
+        <p class="text-green-400 mt-3">✓ 3 factures matchées automatiquement</p>
+        <p class="text-green-400">✓ EDI DGI généré · Bilan Sage prêt</p>
+        <p class="text-gray-500 mt-3 typing">Prêt pour la clôture...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="py-16 bg-gray-50 border-y border-gray-100">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <template x-for="stat in stats">
+        <div>
+          <div class="font-display text-3xl font-bold text-blue-700" x-text="stat.value"></div>
+          <div class="text-gray-500 text-sm mt-1" x-text="stat.label"></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- FONCTIONNALITES -->
+<section id="fonctionnalites" class="py-24">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <p class="section-label mb-3">Fonctionnalités</p>
+      <h2 class="font-display text-4xl font-bold text-gray-900">Tout ce dont votre cabinet a besoin</h2>
+      <p class="text-gray-500 mt-4 text-lg max-w-2xl mx-auto">Une plateforme complète, pensée pour le Plan Comptable Marocain et les exigences DGI 2026.</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <template x-for="rubrique in config.rubriques" :key="rubrique.id">
+        <div class="card-hover bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
+          <div class="text-3xl mb-4" x-text="rubrique.icon"></div>
+          <h3 class="font-display font-600 text-lg text-gray-900 mb-2" x-text="rubrique.titre"></h3>
+          <p class="text-gray-500 text-sm leading-relaxed mb-4" x-text="rubrique.description"></p>
+          <ul class="space-y-1.5">
+            <template x-for="feature in rubrique.features">
+              <li class="flex items-center gap-2 text-sm text-gray-700">
+                <span class="text-green-500 flex-shrink-0">✓</span>
+                <span x-text="feature"></span>
+              </li>
+            </template>
+          </ul>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section id="tarifs" class="py-24 bg-gray-50">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <p class="section-label mb-3">Tarifs</p>
+      <h2 class="font-display text-4xl font-bold text-gray-900">Simple et transparent</h2>
+      <p class="text-gray-500 mt-4 text-lg">Sans engagement. Changez de plan à tout moment.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <template x-for="plan in config.tarifs" :key="plan.nom">
+        <div class="card-hover rounded-2xl p-6 relative"
+          :class="plan.badge ? 'bg-blue-700 text-white shadow-2xl shadow-blue-200 scale-105' : 'bg-white border border-gray-100 shadow-sm'">
+          <template x-if="plan.badge">
+            <div class="badge-recommended text-white text-xs font-semibold px-3 py-1 rounded-full absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap" x-text="plan.badge"></div>
+          </template>
+          <h3 class="font-display font-bold text-xl mb-1" x-text="plan.nom"></h3>
+          <p class="text-sm opacity-70 mb-4" x-text="plan.description"></p>
+          <div class="flex items-baseline gap-1 mb-1">
+            <span class="font-display text-4xl font-bold" x-text="plan.prix"></span>
+            <span class="text-sm opacity-70" x-text="plan.devise + '/' + plan.periode"></span>
+          </div>
+          <p class="text-xs opacity-60 mb-6" x-text="plan.limites"></p>
+          <ul class="space-y-2 mb-8">
+            <template x-for="f in plan.features">
+              <li class="flex items-center gap-2 text-sm">
+                <span :class="plan.badge ? 'text-green-300' : 'text-green-500'">✓</span>
+                <span x-text="f"></span>
+              </li>
+            </template>
+          </ul>
+          <button @click="openDemoForm=true"
+            class="w-full py-3 rounded-xl font-semibold text-sm transition-all"
+            :class="plan.badge ? 'bg-white text-blue-700 hover:bg-blue-50' : 'bg-blue-700 text-white hover:bg-blue-800'">
+            Commencer →
+          </button>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO INTERACTIVE -->
+<section id="demo" class="py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <p class="section-label mb-3">Démo interactive</p>
+      <h2 class="font-display text-4xl font-bold text-gray-900">Testez Clarify maintenant</h2>
+      <p class="text-gray-500 mt-4 text-lg">Choisissez un fichier de démo et voyez Clarify en action.</p>
+    </div>
+
+    <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-lg">
+      <!-- Barre de navigation simulée -->
+      <div class="bg-gray-900 px-6 py-3 flex items-center gap-3">
+        <div class="flex gap-1.5"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div>
+        <div class="flex-1 bg-gray-800 rounded-md px-3 py-1 text-gray-400 text-xs">app.clarify.ma/dossiers/demo/banque</div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 min-h-96">
+        <!-- Sidebar démo -->
+        <div class="bg-gray-50 border-r border-gray-200 p-4">
+          <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Fichiers de démo</p>
+          <div class="space-y-2">
+            <template x-for="demo in config.demos" :key="demo.id">
+              <button @click="selectDemo(demo)"
+                class="w-full text-left px-3 py-3 rounded-lg text-sm transition-all"
+                :class="selectedDemo?.id === demo.id ? 'bg-blue-700 text-white' : 'hover:bg-white text-gray-700 border border-transparent hover:border-gray-200'">
+                <div class="font-medium" x-text="demo.titre"></div>
+                <div class="text-xs opacity-70 mt-0.5" x-text="demo.description"></div>
+              </button>
+            </template>
+          </div>
+          <div class="mt-6 p-3 bg-amber-50 border border-amber-200 rounded-lg">
+            <p class="text-xs text-amber-700 font-medium">💡 Démo simulée</p>
+            <p class="text-xs text-amber-600 mt-1">Les données sont pré-calculées pour illustrer les capacités de Clarify.</p>
+          </div>
+        </div>
+
+        <!-- Zone principale démo -->
+        <div class="lg:col-span-2 p-6">
+          <!-- État initial -->
+          <div x-show="!selectedDemo && !demoLoading && !demoResult" class="flex flex-col items-center justify-center h-full text-center py-16">
+            <div class="text-6xl mb-4">👈</div>
+            <p class="text-gray-500 font-medium">Sélectionnez un fichier de démo</p>
+            <p class="text-gray-400 text-sm mt-2">Choisissez parmi les exemples à gauche</p>
+          </div>
+
+          <!-- Loading -->
+          <div x-show="demoLoading" x-cloak class="flex flex-col items-center justify-center h-full py-16">
+            <div class="w-12 h-12 border-4 border-blue-100 border-t-blue-700 rounded-full animate-spin mb-6"></div>
+            <p class="font-medium text-gray-700" x-text="loadingMessage"></p>
+            <div class="w-64 bg-gray-100 rounded-full mt-4 overflow-hidden">
+              <div class="progress-bar rounded-full"></div>
+            </div>
+            <p class="text-gray-400 text-sm mt-3">OCR + Catégorisation PCM en cours...</p>
+          </div>
+
+          <!-- Résultat facture -->
+          <div x-show="demoResult && selectedDemo?.type === 'facture'" x-cloak class="space-y-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display font-bold text-lg text-gray-900">Résultat OCR</h3>
+              <span class="tag bg-green-50 text-green-700">✓ Extrait avec succès</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-gray-50 rounded-xl p-4">
+                <p class="text-xs text-gray-400 mb-1">Émetteur</p>
+                <p class="font-semibold text-gray-900 text-sm" x-text="demoResult?.emetteur"></p>
+              </div>
+              <div class="bg-gray-50 rounded-xl p-4">
+                <p class="text-xs text-gray-400 mb-1">Type document</p>
+                <p class="font-semibold text-gray-900 text-sm" x-text="demoResult?.type_document"></p>
+              </div>
+              <div class="bg-blue-50 rounded-xl p-4">
+                <p class="text-xs text-blue-400 mb-1">Montant HT</p>
+                <p class="font-bold text-blue-700" x-text="formatMoney(demoResult?.montant_ht)"></p>
+              </div>
+              <div class="bg-blue-50 rounded-xl p-4">
+                <p class="text-xs text-blue-400 mb-1">TVA <span x-text="demoResult?.taux_tva + '%'"></span></p>
+                <p class="font-bold text-blue-700" x-text="formatMoney(demoResult?.montant_tva)"></p>
+              </div>
+              <div class="bg-green-50 rounded-xl p-4 col-span-2">
+                <p class="text-xs text-green-400 mb-1">Montant TTC</p>
+                <p class="font-bold text-green-700 text-2xl" x-text="formatMoney(demoResult?.montant_ttc)"></p>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <div class="bg-gray-50 rounded-xl p-3 flex-1 text-center">
+                <p class="text-xs text-gray-400">Compte PCM</p>
+                <p class="font-bold text-gray-900" x-text="demoResult?.compte_pcm"></p>
+              </div>
+              <div class="bg-gray-50 rounded-xl p-3 flex-1 text-center">
+                <p class="text-xs text-gray-400">Catégorie</p>
+                <p class="font-semibold text-gray-700 text-sm" x-text="demoResult?.categorie"></p>
+              </div>
+              <div class="rounded-xl p-3 flex-1 text-center"
+                :class="demoResult?.eligible_edi ? 'bg-green-50' : 'bg-red-50'">
+                <p class="text-xs text-gray-400">EDI DGI</p>
+                <p class="font-semibold text-sm" :class="demoResult?.eligible_edi ? 'text-green-700' : 'text-red-600'"
+                  x-text="demoResult?.eligible_edi ? '✓ Éligible' : '✗ Non éligible'"></p>
+              </div>
+            </div>
+            <!-- Écritures Sage -->
+            <div>
+              <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Écritures Sage générées</p>
+              <div class="rounded-xl overflow-hidden border border-gray-100">
+                <table class="w-full text-xs">
+                  <thead class="bg-gray-50">
+                    <tr>
+                      <th class="text-left px-3 py-2 text-gray-500">Journal</th>
+                      <th class="text-left px-3 py-2 text-gray-500">Compte</th>
+                      <th class="text-left px-3 py-2 text-gray-500">Libellé</th>
+                      <th class="text-right px-3 py-2 text-gray-500">Débit</th>
+                      <th class="text-right px-3 py-2 text-gray-500">Crédit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <template x-for="e in demoResult?.ecriture_sage">
+                      <tr class="border-t border-gray-50 table-row-hover">
+                        <td class="px-3 py-2 font-mono font-bold text-blue-700" x-text="e.journal"></td>
+                        <td class="px-3 py-2 font-mono" x-text="e.compte"></td>
+                        <td class="px-3 py-2 text-gray-600" x-text="e.libelle"></td>
+                        <td class="px-3 py-2 text-right debit-cell" x-text="e.debit ? formatMoney(e.debit) : ''"></td>
+                        <td class="px-3 py-2 text-right credit-cell" x-text="e.credit ? formatMoney(e.credit) : ''"></td>
+                      </tr>
+                    </template>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Résultat relevé bancaire -->
+          <div x-show="demoResult && selectedDemo?.type === 'releve'" x-cloak class="space-y-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display font-bold text-lg text-gray-900">Relevé analysé</h3>
+              <span class="tag bg-green-50 text-green-700">✓ <span x-text="demoResult?.nb_transactions"></span> transactions</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3 mb-4">
+              <div class="bg-gray-50 rounded-xl p-3 text-center">
+                <p class="text-xs text-gray-400">Banque</p>
+                <p class="font-semibold text-gray-900 text-sm" x-text="demoResult?.banque"></p>
+              </div>
+              <div class="bg-blue-50 rounded-xl p-3 text-center">
+                <p class="text-xs text-blue-400">Solde initial</p>
+                <p class="font-bold text-blue-700 text-sm" x-text="formatMoney(demoResult?.solde_initial)"></p>
+              </div>
+              <div class="bg-green-50 rounded-xl p-3 text-center">
+                <p class="text-xs text-green-400">Solde final</p>
+                <p class="font-bold text-green-700 text-sm" x-text="formatMoney(demoResult?.solde_final)"></p>
+              </div>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-gray-100">
+              <table class="w-full text-xs">
+                <thead class="bg-gray-50">
+                  <tr>
+                    <th class="text-left px-3 py-2 text-gray-500">Date</th>
+                    <th class="text-left px-3 py-2 text-gray-500">Libellé</th>
+                    <th class="text-left px-3 py-2 text-gray-500">PCM</th>
+                    <th class="text-right px-3 py-2 text-red-400">Débit</th>
+                    <th class="text-right px-3 py-2 text-green-500">Crédit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template x-for="tx in demoResult?.transactions">
+                    <tr class="border-t border-gray-50 table-row-hover">
+                      <td class="px-3 py-2 font-mono text-gray-500" x-text="tx.date"></td>
+                      <td class="px-3 py-2 text-gray-700 max-w-32 truncate" x-text="tx.libelle"></td>
+                      <td class="px-3 py-2">
+                        <span class="font-mono text-blue-700 font-bold" x-text="tx.compte"></span>
+                        <span class="text-gray-400 ml-1 text-xs" x-text="'· ' + tx.categorie"></span>
+                      </td>
+                      <td class="px-3 py-2 text-right debit-cell" x-text="tx.debit ? formatMoney(tx.debit) : ''"></td>
+                      <td class="px-3 py-2 text-right credit-cell" x-text="tx.credit ? formatMoney(tx.credit) : ''"></td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CTA après démo -->
+          <div x-show="demoResult" x-cloak class="mt-6 bg-blue-50 rounded-xl p-4 flex items-center justify-between">
+            <div>
+              <p class="font-semibold text-blue-900 text-sm">Convaincu ? Essayez avec vos vrais documents.</p>
+              <p class="text-blue-600 text-xs mt-0.5">Demandez une démo personnalisée avec vos relevés et factures.</p>
+            </div>
+            <button @click="openDemoForm=true" class="demo-btn text-white text-sm font-semibold px-5 py-2.5 rounded-lg whitespace-nowrap ml-4">
+              Demander une démo →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-400 py-12">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg gradient-hero flex items-center justify-center text-white font-bold text-xs">H</div>
+        <span class="font-display font-bold text-white">Clarify</span>
+      </div>
+      <p class="text-sm">© 2026 Clarify · Conforme PCM/CGNC · DGI e-Facture 2026</p>
+      <a :href="'mailto:' + config.site.contact_email" class="text-sm hover:text-white transition-colors" x-text="config.site.contact_email"></a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL DEMO FORM -->
+<div x-show="openDemoForm" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="openDemoForm=false"></div>
+  <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 z-10">
+    <button @click="openDemoForm=false" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">✕</button>
+    <h2 class="font-display font-bold text-2xl text-gray-900 mb-1">Demander une démo</h2>
+    <p class="text-gray-500 text-sm mb-6">Notre équipe vous contacte sous 24h.</p>
+    
+    <div x-show="!formSent" class="space-y-4">
+      <div>
+        <label class="text-sm font-medium text-gray-700 block mb-1">Nom complet *</label>
+        <input x-model="form.nom" type="text" placeholder="Mohammed Alami" class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+      </div>
+      <div>
+        <label class="text-sm font-medium text-gray-700 block mb-1">Cabinet comptable *</label>
+        <input x-model="form.cabinet" type="text" placeholder="Cabinet Alami & Associés" class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+      </div>
+      <div>
+        <label class="text-sm font-medium text-gray-700 block mb-1">Email *</label>
+        <input x-model="form.email" type="email" placeholder="m.alami@cabinet.ma" class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+      </div>
+      <div>
+        <label class="text-sm font-medium text-gray-700 block mb-1">Téléphone</label>
+        <input x-model="form.telephone" type="tel" placeholder="+212 6XX XXX XXX" class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+      </div>
+      <div>
+        <label class="text-sm font-medium text-gray-700 block mb-1">Type de démo souhaité</label>
+        <select x-model="form.type_demo" class="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="generale">Démo générale</option>
+          <option value="ocr">OCR Factures</option>
+          <option value="releve">Scan Relevés Bancaires</option>
+          <option value="edi">EDI DGI</option>
+        </select>
+      </div>
+      <button @click="submitForm()" :disabled="formLoading"
+        class="demo-btn w-full text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2">
+        <div x-show="formLoading" class="spinner"></div>
+        <span x-text="formLoading ? 'Envoi...' : 'Envoyer ma demande'"></span>
+      </button>
+      <p x-show="formError" class="text-red-500 text-xs text-center" x-text="formError"></p>
+    </div>
+
+    <div x-show="formSent" x-cloak class="text-center py-8">
+      <div class="text-5xl mb-4">✅</div>
+      <h3 class="font-display font-bold text-xl text-gray-900 mb-2">Demande envoyée !</h3>
+      <p class="text-gray-500 text-sm">Notre équipe vous contacte sous 24h à l'adresse <strong x-text="form.email"></strong>.</p>
+      <button @click="openDemoForm=false; formSent=false" class="mt-6 text-blue-600 text-sm font-medium hover:underline">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONTACT -->
+<div x-show="openContact" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="openContact=false"></div>
+  <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 z-10 text-center">
+    <button @click="openContact=false" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">✕</button>
+    <div class="text-4xl mb-4">👋</div>
+    <h2 class="font-display font-bold text-xl text-gray-900 mb-4">Contactez-nous</h2>
+    <div class="space-y-3">
+      <a :href="'mailto:' + config.site.contact_email" class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl hover:bg-blue-50 transition-colors text-left">
+        <span class="text-xl">📧</span>
+        <div>
+          <p class="text-xs text-gray-400">Email</p>
+          <p class="text-sm font-medium text-gray-900" x-text="config.site.contact_email"></p>
+        </div>
+      </a>
+      <a :href="'tel:' + config.site.contact_phone" class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl hover:bg-blue-50 transition-colors text-left">
+        <span class="text-xl">📞</span>
+        <div>
+          <p class="text-xs text-gray-400">Téléphone</p>
+          <p class="text-sm font-medium text-gray-900" x-text="config.site.contact_phone"></p>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://nvqywbyylpubjnsafyrj.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_aWZY3HbSJMxchT8iyICRaA_NildOG7i';
+
+function app() {
+  return {
+    config: { site: {}, rubriques: [], tarifs: [], demos: [] },
+    stats: [
+      { value: '6 banques', label: 'marocaines supportées' },
+      { value: '< 30s', label: 'pour analyser un relevé' },
+      { value: '100%', label: 'conforme PCM/CGNC' },
+      { value: 'DGI 2026', label: 'e-Facture intégrée' }
+    ],
+    selectedDemo: null,
+    demoLoading: false,
+    demoResult: null,
+    loadingMessage: 'Analyse OCR en cours...',
+    openDemoForm: false,
+    openContact: false,
+    form: { nom: '', cabinet: '', email: '', telephone: '', type_demo: 'generale' },
+    formLoading: false,
+    formSent: false,
+    formError: '',
+
+    async init() {
+      // Config inline — modifiez aussi config.json pour la cohérence
+      this.config = {
+        site: {
+          name: "Clarify",
+          tagline: "La comptabilité marocaine, enfin automatisée.",
+          contact_email: "contact@clarify.ma",
+          contact_phone: "+212 6XX XXX XXX"
+        },
+        rubriques: [
+          { id: "dashboard", icon: "📊", titre: "Dashboard & Reporting", description: "Vue consolidée de votre trésorerie, encours clients et dettes fournisseurs en temps réel.", features: ["KPIs financiers en temps réel", "Graphiques CA et trésorerie", "Alertes factures échues", "Export PDF mensuel"] },
+          { id: "factures-clients", icon: "📤", titre: "Factures Clients", description: "OCR intelligent sur vos factures de vente, génération XML DGI e-Facture 2026 et suivi des encaissements.", features: ["OCR automatique PDF/image", "Génération e-Facture XML DGI", "Suivi statut paiement", "Relances automatiques"] },
+          { id: "factures-fournisseurs", icon: "📥", titre: "Factures Fournisseurs & OCR", description: "Importez vos factures d'achat, Clarify extrait automatiquement les données et génère les écritures journal achats.", features: ["OCR factures achat", "Détection ICE fournisseur", "Journal achats automatique", "Suivi dettes fournisseurs"] },
+          { id: "tresorerie", icon: "🏦", titre: "Trésorerie & Relevés Bancaires", description: "Importez vos relevés Attijariwafa, Banque Populaire, CIH, BMCE — rapprochement et catégorisation PCM automatiques.", features: ["Import multi-banques marocaines", "Rapprochement automatique", "Catégorisation PCM", "EDI DGI & Bilan Sage"] },
+          { id: "justificatifs", icon: "📎", titre: "Justificatifs (BC, BL, Devis)", description: "Gérez vos bons de commande, bons de livraison et devis. Liez-les automatiquement aux transactions bancaires.", features: ["OCR bons de livraison", "Liaison automatique transactions", "Suivi workflow BC→BL→Facture", "Statut rapprochement"] },
+          { id: "comptabilite", icon: "📒", titre: "Comptabilité & Grand Livre", description: "Grand livre achats, ventes et trésorerie conforme PCM/CGNC marocain, exportable vers Sage et compatible DGI.", features: ["Grand livre PCM/CGNC", "Journal banque automatique", "Export Sage CSV", "Conformité DGI 2026"] }
+        ],
+        tarifs: [
+          { nom: "Starter", prix: 299, devise: "MAD", periode: "mois", badge: null, description: "Pour les petits cabinets et TPE", limites: "Jusqu'à 3 dossiers clients", features: ["OCR factures et relevés", "Rapprochement automatique", "EDI DGI", "Support email"] },
+          { nom: "Pro", prix: 599, devise: "MAD", periode: "mois", badge: "Recommandé", description: "Pour les cabinets comptables actifs", limites: "Jusqu'à 15 dossiers clients", features: ["Tout Starter inclus", "Multi-banques marocaines", "Bilan Sage automatique", "Justificatifs BC/BL", "Support prioritaire"] },
+          { nom: "Cabinet", prix: 999, devise: "MAD", periode: "mois", badge: null, description: "Pour les grands cabinets", limites: "Dossiers illimités", features: ["Tout Pro inclus", "Grand livre complet", "Export multi-formats", "Formation incluse", "Account manager dédié"] }
+        ],
+        demos: [
+          { id: "facture-eau", titre: "Facture ONEE (Eau)", type: "facture", description: "Facture eau résidentielle ONEE Maroc", resultat: { type_document: "Facture eau", emetteur: "ONEE - Office National de l'Electricité et de l'Eau", montant_ht: 156.52, taux_tva: 7, montant_tva: 10.96, montant_ttc: 167.48, date_facture: "15/03/2026", compte_pcm: "6125", categorie: "Eau / Électricité", eligible_edi: false, ecriture_sage: [{ journal: "BQ", compte: "6125", libelle: "Facture eau ONEE", debit: 156.52, credit: 0 }, { journal: "BQ", compte: "34552", libelle: "TVA 7% eau", debit: 10.96, credit: 0 }, { journal: "BQ", compte: "5141", libelle: "Règlement ONEE", debit: 0, credit: 167.48 }] } },
+          { id: "releve-bp", titre: "Relevé Banque Populaire", type: "releve", description: "Extrait de compte BP — Janvier 2026", resultat: { banque: "Banque Populaire", periode: "Janvier 2026", nb_transactions: 8, solde_initial: 45230.00, solde_final: 38847.70, transactions: [{ date: "05/01/2026", libelle: "VIR AG EMIS VERS FOURNISSEUR SARL", debit: 12000, credit: null, categorie: "Paiement fournisseur", compte: "4411" }, { date: "08/01/2026", libelle: "PRELEVEMENT EN FAV. CNSS", debit: 3072.30, credit: null, categorie: "CNSS/AMO", compte: "4441" }, { date: "10/01/2026", libelle: "VIREMENT RECU DE CLIENT SARL", debit: null, credit: 25000, categorie: "Encaissement client", compte: "3421" }, { date: "13/01/2026", libelle: "PAIEMENT CB IAM FACTURE", debit: 577.99, credit: null, categorie: "Télécom", compte: "6132" }, { date: "15/01/2026", libelle: "RETRAIT ESPECES GAB", debit: 5000, credit: null, categorie: "Retrait espèces", compte: "5143" }, { date: "19/01/2026", libelle: "OPERATION AU DEBIT REF : SECCART", debit: 3.04, credit: null, categorie: "Frais bancaires", compte: "6347" }, { date: "22/01/2026", libelle: "PAIEMENT CB AFRIQUIA CARBURANT", debit: 730, credit: null, categorie: "Gasoil", compte: "61241" }, { date: "28/01/2026", libelle: "PAIEMENT CHEQUE N 1234567", debit: 9999.97, credit: null, categorie: "Paiement fournisseur", compte: "4411" }] } },
+          { id: "facture-fournisseur", titre: "Facture Fournisseur SARL", type: "facture", description: "Facture achat matériel informatique", resultat: { type_document: "Facture achat", emetteur: "TECHNO SOLUTIONS SARL", ice_fournisseur: "002145896000188", numero_facture: "FA-2026-00842", montant_ht: 8333.33, taux_tva: 20, montant_tva: 1666.67, montant_ttc: 10000.00, date_facture: "10/03/2026", compte_pcm: "4411", categorie: "Achat fournisseur", eligible_edi: true, ecriture_sage: [{ journal: "ACH", compte: "6141", libelle: "Achat matériel TECHNO SOLUTIONS", debit: 8333.33, credit: 0 }, { journal: "ACH", compte: "34552", libelle: "TVA 20% déductible", debit: 1666.67, credit: 0 }, { journal: "ACH", compte: "4411", libelle: "Dette TECHNO SOLUTIONS", debit: 0, credit: 10000 }] } }
+        ]
+      };
+      // Essayer aussi de charger config.json si disponible (override)
+      try {
+        const res = await fetch('./config.json');
+        if (res.ok) this.config = await res.json();
+      } catch(e) {}
+    },
+
+    scrollToDemo() {
+      document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' });
+    },
+
+    async selectDemo(demo) {
+      this.selectedDemo = demo;
+      this.demoResult = null;
+      this.demoLoading = true;
+      const messages = [
+        'Extraction du texte OCR...',
+        'Identification des colonnes...',
+        'Catégorisation PCM en cours...',
+        'Génération des écritures Sage...'
+      ];
+      let i = 0;
+      const interval = setInterval(() => {
+        this.loadingMessage = messages[i % messages.length];
+        i++;
+      }, 500);
+      await new Promise(r => setTimeout(r, 2200));
+      clearInterval(interval);
+      this.demoLoading = false;
+      this.demoResult = demo.resultat;
+    },
+
+    formatMoney(n) {
+      if (n == null) return '';
+      return Number(n).toLocaleString('fr-MA', { minimumFractionDigits: 2 }) + ' MAD';
+    },
+
+    async submitForm() {
+      if (!this.form.nom || !this.form.cabinet || !this.form.email) {
+        this.formError = 'Veuillez remplir les champs obligatoires.';
+        return;
+      }
+      this.formLoading = true;
+      this.formError = '';
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/leads_demo`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({
+            nom: this.form.nom,
+            cabinet: this.form.cabinet,
+            email: this.form.email,
+            telephone: this.form.telephone || null,
+            type_demo: this.form.type_demo,
+            source: 'landing_page',
+            created_at: new Date().toISOString()
+          })
+        });
+        if (res.ok || res.status === 201) {
+          this.formSent = true;
+        } else {
+          this.formError = 'Erreur lors de l\'envoi. Contactez-nous par email.';
+        }
+      } catch(e) {
+        this.formError = 'Erreur réseau. Contactez-nous directement par email.';
+      }
+      this.formLoading = false;
+    }
+  }
+}
+</script>
+</body>
+</html>

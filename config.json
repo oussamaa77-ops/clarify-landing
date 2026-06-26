@@ -1,0 +1,158 @@
+{
+  "site": {
+    "name": "Clarify",
+    "tagline": "La comptabilité marocaine, enfin automatisée.",
+    "description": "Scannez vos relevés bancaires et factures, HisabPro catégorise, rapproche et génère vos écritures PCM en quelques secondes.",
+    "contact_email": "contact@clarify.ma",
+    "contact_phone": "+212 6XX XXX XXX"
+  },
+  "rubriques": [
+    {
+      "id": "dashboard",
+      "icon": "📊",
+      "titre": "Dashboard & Reporting",
+      "description": "Vue consolidée de votre trésorerie, vos encours clients et dettes fournisseurs en temps réel.",
+      "features": ["KPIs financiers en temps réel", "Graphiques CA et trésorerie", "Alertes factures échues", "Export PDF mensuel"]
+    },
+    {
+      "id": "factures-clients",
+      "icon": "📤",
+      "titre": "Factures Clients",
+      "description": "OCR intelligent sur vos factures de vente, génération XML DGI e-Facture 2026 et suivi des encaissements.",
+      "features": ["OCR automatique PDF/image", "Génération e-Facture XML DGI", "Suivi statut paiement", "Relances automatiques"]
+    },
+    {
+      "id": "factures-fournisseurs",
+      "icon": "📥",
+      "titre": "Factures Fournisseurs & OCR",
+      "description": "Importez vos factures d'achat, HisabPro extrait automatiquement les données et génère les écritures journal achats.",
+      "features": ["OCR factures achat", "Détection ICE fournisseur", "Journal achats automatique", "Suivi dettes fournisseurs"]
+    },
+    {
+      "id": "tresorerie",
+      "icon": "🏦",
+      "titre": "Trésorerie & Relevés Bancaires",
+      "description": "Importez vos relevés Attijariwafa, Banque Populaire, CIH, BMCE — rapprochement et catégorisation PCM automatiques.",
+      "features": ["Import multi-banques marocaines", "Rapprochement automatique", "Catégorisation PCM", "EDI DGI & Bilan Sage"]
+    },
+    {
+      "id": "justificatifs",
+      "icon": "📎",
+      "titre": "Justificatifs (BC, BL, Devis)",
+      "description": "Gérez vos bons de commande, bons de livraison et devis. Liez-les automatiquement aux transactions bancaires.",
+      "features": ["OCR bons de livraison", "Liaison automatique transactions", "Suivi workflow BC→BL→Facture", "Statut rapprochement"]
+    },
+    {
+      "id": "comptabilite",
+      "icon": "📒",
+      "titre": "Comptabilité & Grand Livre",
+      "description": "Grand livre achats, ventes et trésorerie conforme PCM/CGNC marocain, exportable vers Sage et compatible DGI.",
+      "features": ["Grand livre PCM/CGNC", "Journal banque automatique", "Export Sage CSV", "Conformité DGI 2026"]
+    }
+  ],
+  "tarifs": [
+    {
+      "nom": "Starter",
+      "prix": 299,
+      "devise": "MAD",
+      "periode": "mois",
+      "badge": null,
+      "description": "Pour les petits cabinets et TPE",
+      "limites": "Jusqu'à 3 dossiers clients",
+      "features": ["OCR factures et relevés", "Rapprochement automatique", "EDI DGI", "Support email"]
+    },
+    {
+      "nom": "Pro",
+      "prix": 599,
+      "devise": "MAD",
+      "periode": "mois",
+      "badge": "Recommandé",
+      "description": "Pour les cabinets comptables actifs",
+      "limites": "Jusqu'à 15 dossiers clients",
+      "features": ["Tout Starter inclus", "Multi-banques marocaines", "Bilan Sage automatique", "Justificatifs BC/BL", "Support prioritaire"]
+    },
+    {
+      "nom": "Cabinet",
+      "prix": 999,
+      "devise": "MAD",
+      "periode": "mois",
+      "badge": null,
+      "description": "Pour les grands cabinets",
+      "limites": "Dossiers illimités",
+      "features": ["Tout Pro inclus", "Grand livre complet", "Export multi-formats", "Formation incluse", "Account manager dédié"]
+    }
+  ],
+  "demos": [
+    {
+      "id": "facture-eau",
+      "titre": "Facture ONEE (Eau)",
+      "type": "facture",
+      "description": "Facture eau résidentielle ONEE Maroc",
+      "resultat": {
+        "type_document": "Facture eau",
+        "emetteur": "ONEE - Office National de l'Electricité et de l'Eau",
+        "montant_ht": 156.52,
+        "taux_tva": 7,
+        "montant_tva": 10.96,
+        "montant_ttc": 167.48,
+        "date_facture": "15/03/2026",
+        "compte_pcm": "6125",
+        "categorie": "Eau / Électricité",
+        "eligible_edi": false,
+        "ecriture_sage": [
+          {"journal": "BQ", "compte": "6125", "libelle": "Facture eau ONEE", "debit": 156.52, "credit": 0},
+          {"journal": "BQ", "compte": "34552", "libelle": "TVA 7% eau", "debit": 10.96, "credit": 0},
+          {"journal": "BQ", "compte": "5141", "libelle": "Règlement ONEE", "debit": 0, "credit": 167.48}
+        ]
+      }
+    },
+    {
+      "id": "releve-bp",
+      "titre": "Relevé Banque Populaire",
+      "type": "releve",
+      "description": "Extrait de compte BP — Janvier 2026",
+      "resultat": {
+        "banque": "Banque Populaire",
+        "periode": "Janvier 2026",
+        "nb_transactions": 8,
+        "solde_initial": 45230.00,
+        "solde_final": 38847.70,
+        "transactions": [
+          {"date": "05/01/2026", "libelle": "VIR AG EMIS VERS FOURNISSEUR SARL", "debit": 12000, "credit": null, "categorie": "Paiement fournisseur", "compte": "4411"},
+          {"date": "08/01/2026", "libelle": "PRELEVEMENT EN FAV. CNSS", "debit": 3072.30, "credit": null, "categorie": "CNSS/AMO", "compte": "4441"},
+          {"date": "10/01/2026", "libelle": "VIREMENT RECU DE CLIENT SARL", "debit": null, "credit": 25000, "categorie": "Encaissement client", "compte": "3421"},
+          {"date": "13/01/2026", "libelle": "PAIEMENT CB IAM FACTURE", "debit": 577.99, "credit": null, "categorie": "Télécom", "compte": "6132"},
+          {"date": "15/01/2026", "libelle": "RETRAIT ESPECES GAB", "debit": 5000, "credit": null, "categorie": "Retrait espèces", "compte": "5143"},
+          {"date": "19/01/2026", "libelle": "OPERATION AU DEBIT REF : SECCART", "debit": 3.04, "credit": null, "categorie": "Frais bancaires", "compte": "6347"},
+          {"date": "22/01/2026", "libelle": "PAIEMENT CB AFRIQUIA CARBURANT", "debit": 730, "credit": null, "categorie": "Gasoil", "compte": "61241"},
+          {"date": "28/01/2026", "libelle": "PAIEMENT CHEQUE N 1234567", "debit": 9999.97, "credit": null, "categorie": "Paiement fournisseur", "compte": "4411"}
+        ]
+      }
+    },
+    {
+      "id": "facture-fournisseur",
+      "titre": "Facture Fournisseur SARL",
+      "type": "facture",
+      "description": "Facture achat matériel informatique",
+      "resultat": {
+        "type_document": "Facture achat",
+        "emetteur": "TECHNO SOLUTIONS SARL",
+        "ice_fournisseur": "002145896000188",
+        "numero_facture": "FA-2026-00842",
+        "montant_ht": 8333.33,
+        "taux_tva": 20,
+        "montant_tva": 1666.67,
+        "montant_ttc": 10000.00,
+        "date_facture": "10/03/2026",
+        "compte_pcm": "4411",
+        "categorie": "Achat fournisseur",
+        "eligible_edi": true,
+        "ecriture_sage": [
+          {"journal": "ACH", "compte": "6141", "libelle": "Achat matériel TECHNO SOLUTIONS", "debit": 8333.33, "credit": 0},
+          {"journal": "ACH", "compte": "34552", "libelle": "TVA 20% déductible", "debit": 1666.67, "credit": 0},
+          {"journal": "ACH", "compte": "4411", "libelle": "Dette TECHNO SOLUTIONS", "debit": 0, "credit": 10000}
+        ]
+      }
+    }
+  ]
+}
